@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRUD de Países</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <header class="hero">
+        <div class="marca" aria-hidden="true">◎</div>
+        <div>
+          <p class="sobrelineado">CATÁLOGO INTERNACIONAL</p>
+          <h1>Gestión de países</h1>
+          <p class="subtitulo">Administrá de forma simple el catálogo conectado a MySQL.</p>
+        </div>
+        <div class="indicador" aria-label="Cantidad de países">
+          <strong id="total-paises">0</strong>
+          <span>registros</span>
+        </div>
+      </header>
+
+      <section class="panel formulario-panel" aria-labelledby="titulo-formulario">
+        <div class="encabezado-panel">
+          <div>
+            <p class="etiqueta">NUEVO REGISTRO</p>
+            <h2 id="titulo-formulario">Agregar un país</h2>
+          </div>
+          <span class="punto-activo"><i></i> Base MySQL</span>
+        </div>
+        <form id="form-pais">
+          <input id="pais-id" type="hidden" />
+          <label for="pais-descripcion">Nombre del país</label>
+          <div class="fila">
+            <input id="pais-descripcion" maxlength="50" required autocomplete="off" placeholder="Ej.: Argentina" />
+            <button class="boton boton-principal" type="submit">
+              <span class="icono" aria-hidden="true">+</span><span id="texto-guardar">Guardar país</span>
+            </button>
+            <button id="cancelar" class="boton boton-secundario" type="button" hidden>Cancelar</button>
+          </div>
+          <small>Ingresá un nombre de hasta 50 caracteres.</small>
+        </form>
+      </section>
+
+      <p id="mensaje" role="status" aria-live="polite"></p>
+
+      <section class="panel tabla-panel" aria-labelledby="titulo-listado">
+        <div class="encabezado-panel listado-encabezado">
+          <div>
+            <p class="etiqueta">LISTADO</p>
+            <h2 id="titulo-listado">Países registrados</h2>
+          </div>
+          <span class="ayuda">Editá o eliminá un registro</span>
+        </div>
+        <div class="tabla-responsive">
+          <table>
+            <thead><tr><th scope="col">ID</th><th scope="col">País</th><th scope="col" class="col-acciones">Acciones</th></tr></thead>
+            <tbody id="lista-paises"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
